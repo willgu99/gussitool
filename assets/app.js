@@ -291,7 +291,8 @@ kind.addEventListener('change',()=>{fill();render();});
 fill(); render();
 }
 
-/* 주황 키 규칙: ?k=번호 > 마지막에 쓴 도구 > 글자수 세기(1) */
+/* 주황 키 규칙: ?k=이름(도구 바로 열기) > ?k=번호 > 마지막에 쓴 도구 > 글자수 세기(1) */
+const TOOL_NAMES={charcount:'character-count',date:'date-calculator',qr:'qr-code',special:'special-characters',discount:'discount-rate-calculator',photo:'photo-size-reducer',instafont:'insta-font',unit:'unit-converter'};
 const TOOL_KEYS={'character-count':'1','date-calculator':'2','qr-code':'3','special-characters':'4','discount-rate-calculator':'5','photo-size-reducer':'6','insta-font':'7','unit-converter':'8'};
 function rememberTool(){
 const m=location.pathname.match(/tools\/([a-z-]+)\.html$/);
@@ -302,6 +303,7 @@ const board=$('.board'); if(!board) return;
 const valid=v=>/^[1-8]$/.test(v||'');
 let target='1', reason='';
 const fromLink=new URLSearchParams(location.search).get('k');
+if(fromLink&&TOOL_NAMES[fromLink]){ location.replace('tools/'+TOOL_NAMES[fromLink]+'.html'); return; }
 let saved=''; try{ saved=localStorage.getItem('gussitool-last-tool')||''; }catch(e){}
 if(valid(fromLink)){ target=fromLink; reason='블로그에서 고른 도구'; }
 else if(valid(saved)){ target=saved; reason='지난번에 쓴 도구'; }
