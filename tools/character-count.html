@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>글자수 세기 | 구씨툴</title>
+<meta name="description" content="공백 포함·제외 글자수와 인스타 캡션 2,200자·소개글 150자 제한을 실시간으로 확인하세요.">
+<meta property="og:title" content="글자수 세기 | 구씨툴">
+<meta property="og:description" content="공백 포함·제외 글자수와 인스타 캡션 2,200자·소개글 150자 제한을 실시간으로 확인하세요.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23F26B1D%22/><text x=%2250%22 y=%2268%22 font-size=%2254%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22 font-weight=%22bold%22>구</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap"><header class="site">
+<a class="logo" href="../index.html"><i>구</i>구씨툴</a>
+<nav class="main"><a href="../about.html">소개</a><a href="../privacy.html">개인정보처리방침</a></nav>
+</header></div>
+<main><div class="wrap page">
+<div class="page-head"><span class="eyebrow">무료 · 회원가입 없음</span><h1>글자수 세기</h1><p>공백 포함·제외 글자수와 인스타 캡션 2,200자·소개글 150자 제한을 실시간으로 확인하세요.</p></div>
+<section class="panel"><div class="mode-row" role="group" aria-label="글자수 기준">
+<button type="button" class="mode-btn active" data-limit="0">일반</button>
+<button type="button" class="mode-btn" data-limit="2200">인스타 캡션 2,200자</button>
+<button type="button" class="mode-btn" data-limit="150">인스타 소개글 150자</button>
+</div>
+<label for="count-input">글을 입력하세요</label><textarea id="count-input" placeholder="글자수를 셀 내용을 붙여넣으세요"></textarea>
+<div class="limit-box" id="count-limit-box" hidden>
+<div class="limit-head"><strong id="count-limit-text">0 / 2,200자</strong><span id="count-limit-left"></span></div>
+<div class="limit-bar"><i id="count-limit-fill"></i></div>
+<p class="small" id="count-limit-note"></p>
+</div>
+<div class="stats">
+<div class="stat"><b id="count-all">0</b><span>공백 포함 글자수</span></div>
+<div class="stat"><b id="count-nospace">0</b><span>공백 제외 글자수</span></div>
+<div class="stat"><b id="count-words">0</b><span>단어수</span></div>
+<div class="stat"><b id="count-lines">0</b><span>줄수</span></div>
+<div class="stat"><b id="count-bytes">0</b><span>UTF-8 바이트</span></div>
+<div class="stat"><b id="count-hashtags">0</b><span>해시태그 수</span></div>
+</div></section>
+<section class="content"><h2>글자수 세기는 어디에 쓰나요?</h2><p>자기소개서, 블로그 글, SNS 게시글처럼 글자수 제한이 있는 글을 쓸 때 사용합니다. 공백 포함과 제외 기준이 다르므로 제출처의 기준을 먼저 확인하세요.</p>
+<h2>인스타 글자수 세기</h2><p>인스타그램 게시글 설명(캡션)은 2,200자, 프로필 소개글은 150자까지 쓸 수 있습니다. 위에서 인스타 캡션 또는 소개글 버튼을 누르면 남은 글자수를 바로 보여 줍니다. 캡션은 앞부분 약 125자만 먼저 보이므로, 중요한 말은 앞쪽에 넣는 것이 좋습니다. 해시태그 개수도 함께 셀 수 있습니다.</p>
+<div class="faq"><h3>입력한 글이 저장되나요?</h3><p>아니요. 글자수 계산은 브라우저 안에서만 이루어지며 서버로 전송되지 않습니다.</p></div></section>
+<section class="content"><h2>다른 도구도 써보세요</h2><div class="related"><a href="date-calculator.html">날짜·디데이·만 나이 계산기</a><a href="qr-code.html">QR코드 만들기</a><a href="special-characters.html">특수문자 복사</a></div></section>
+</div></main>
+<footer><div class="wrap footer-inner">
+<div>구씨툴 · 회원가입 없이 쓰는 무료 생활 도구</div>
+<div class="footer-links"><a href="../about.html">소개</a><a href="../privacy.html">개인정보처리방침</a><a href="https://gussi-note.blogspot.com/" target="_blank" rel="noopener">구씨 실용노트</a></div>
+</div></footer>
+
+<script src="../assets/app.js"></script>
+</body>
+</html>

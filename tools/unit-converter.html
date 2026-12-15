@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>단위 변환기 | 구씨툴</title>
+<meta name="description" content="cm와 인치, kg과 파운드, 평과 ㎡, 섭씨와 화씨를 바로 바꿔 보세요.">
+<meta property="og:title" content="단위 변환기 | 구씨툴">
+<meta property="og:description" content="cm와 인치, kg과 파운드, 평과 ㎡, 섭씨와 화씨를 바로 바꿔 보세요.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23F26B1D%22/><text x=%2250%22 y=%2268%22 font-size=%2254%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22 font-weight=%22bold%22>구</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap"><header class="site">
+<a class="logo" href="../index.html"><i>구</i>구씨툴</a>
+<nav class="main"><a href="../about.html">소개</a><a href="../privacy.html">개인정보처리방침</a></nav>
+</header></div>
+<main><div class="wrap page">
+<div class="page-head"><span class="eyebrow">무료 · 회원가입 없음</span><h1>단위 변환기</h1><p>cm와 인치, kg과 파운드, 평과 ㎡, 섭씨와 화씨를 바로 바꿔 보세요.</p></div>
+<section class="panel"><div class="row"><div><label for="unit-kind">무엇을 바꿀까요?</label><select id="unit-kind">
+<option value="length">길이 (cm·인치·피트·m)</option>
+<option value="weight">무게 (kg·파운드·온스·g)</option>
+<option value="area">넓이 (평·㎡)</option>
+<option value="temp">온도 (섭씨·화씨)</option>
+</select></div>
+<div><label for="unit-value">값</label><input id="unit-value" type="number" value="30" step="any"></div></div>
+<div class="row"><div><label for="unit-from">바꾸기 전 단위</label><select id="unit-from"></select></div>
+<div><label for="unit-to">바꾼 뒤 단위</label><select id="unit-to"></select></div></div>
+<div class="result"><div>변환 결과</div><strong id="unit-result">-</strong>
+<p id="unit-detail" class="small"></p></div>
+<div class="stats" id="unit-all"></div></section>
+<section class="content"><h2>단위 변환은 어디에 쓰나요?</h2><p>해외 직구로 산 물건의 인치·파운드 표기를 cm·kg으로 바꿀 때, 집 넓이를 평과 ㎡로 오가며 볼 때, 해외 날씨의 화씨를 섭씨로 바꿀 때 사용합니다.</p>
+<h2>자주 쓰는 환산</h2><ul><li>1인치 = 2.54cm</li><li>1피트 = 30.48cm</li><li>1파운드 = 약 0.454kg</li><li>1평 = 약 3.306㎡</li></ul>
+<div class="faq"><h3>입력한 값이 저장되나요?</h3><p>아니요. 변환은 브라우저 안에서만 이루어지며 서버로 전송되지 않습니다.</p></div></section>
+<section class="content"><h2>다른 도구도 써보세요</h2><div class="related"><a href="character-count.html">글자수 세기</a><a href="date-calculator.html">날짜·디데이·만 나이 계산기</a><a href="qr-code.html">QR코드 만들기</a></div></section>
+</div></main>
+<footer><div class="wrap footer-inner">
+<div>구씨툴 · 회원가입 없이 쓰는 무료 생활 도구</div>
+<div class="footer-links"><a href="../about.html">소개</a><a href="../privacy.html">개인정보처리방침</a><a href="https://gussi-note.blogspot.com/" target="_blank" rel="noopener">구씨 실용노트</a></div>
+</div></footer>
+
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>할인율 계산기 | 구씨툴</title>
+<meta name="description" content="할인율, 쿠폰, 배송비를 적용한 최종 결제 가격을 계산하세요.">
+<meta property="og:title" content="할인율 계산기 | 구씨툴">
+<meta property="og:description" content="할인율, 쿠폰, 배송비를 적용한 최종 결제 가격을 계산하세요.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23F26B1D%22/><text x=%2250%22 y=%2268%22 font-size=%2254%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22 font-weight=%22bold%22>구</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap"><header class="site">
+<a class="logo" href="../index.html"><i>구</i>구씨툴</a>
+<nav class="main"><a href="../about.html">소개</a><a href="../privacy.html">개인정보처리방침</a></nav>
+</header></div>
+<main><div class="wrap page">
+<div class="page-head"><span class="eyebrow">무료 · 회원가입 없음</span><h1>할인율 계산기</h1><p>할인율, 쿠폰, 배송비를 적용한 최종 결제 가격을 계산하세요.</p></div>
+<section class="panel"><div class="row"><div><label for="price">원래 가격(원)</label><input id="price" type="number" min="0" value="50000"></div>
+<div><label for="discount-rate">할인율(%)</label><input id="discount-rate" type="number" min="0" max="100" value="20"></div></div>
+<div class="row"><div><label for="coupon">쿠폰 할인(원)</label><input id="coupon" type="number" min="0" value="3000"></div>
+<div><label for="shipping">배송비(원)</label><input id="shipping" type="number" min="0" value="3000"></div></div>
+<div class="result"><div>최종 결제 가격</div><strong id="discount-final">0원</strong>
+<p id="discount-detail" class="small"></p>
+<p>아낀 금액 <strong id="discount-saved">0원</strong> · 실제 할인율 <strong id="discount-effective">0%</strong></p></div></section>
+<section class="content"><h2>할인 계산 순서</h2><p>먼저 원래 가격에 할인율을 적용하고, 그다음 정액 쿠폰을 빼고, 마지막으로 배송비를 더합니다. 쇼핑몰마다 쿠폰 적용 순서와 배송비 무료 기준이 다를 수 있으니 최종 결제 화면과 비교하세요.</p>
+<h2>쿠폰을 쓸 때 확인할 점</h2><ul><li>최소 주문 금액을 채웠는지</li><li>쿠폰 적용 후 배송비가 다시 붙는지</li><li>포인트 적립이 줄어드는지</li></ul></section>
+<section class="content"><h2>다른 도구도 써보세요</h2><div class="related"><a href="character-count.html">글자수 세기</a><a href="date-calculator.html">날짜·디데이·만 나이 계산기</a><a href="qr-code.html">QR코드 만들기</a></div></section>
+</div></main>
+<footer><div class="wrap footer-inner">
+<div>구씨툴 · 회원가입 없이 쓰는 무료 생활 도구</div>
+<div class="footer-links"><a href="../about.html">소개</a><a href="../privacy.html">개인정보처리방침</a><a href="https://gussi-note.blogspot.com/" target="_blank" rel="noopener">구씨 실용노트</a></div>
+</div></footer>
+
+<script src="../assets/app.js"></script>
+</body>
+</html>

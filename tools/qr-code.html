@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR코드 만들기 | 구씨툴</title>
+<meta name="description" content="링크나 글자를 입력하면 QR코드를 만들어 PNG로 저장할 수 있습니다.">
+<meta property="og:title" content="QR코드 만들기 | 구씨툴">
+<meta property="og:description" content="링크나 글자를 입력하면 QR코드를 만들어 PNG로 저장할 수 있습니다.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23F26B1D%22/><text x=%2250%22 y=%2268%22 font-size=%2254%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22 font-weight=%22bold%22>구</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap"><header class="site">
+<a class="logo" href="../index.html"><i>구</i>구씨툴</a>
+<nav class="main"><a href="../about.html">소개</a><a href="../privacy.html">개인정보처리방침</a></nav>
+</header></div>
+<main><div class="wrap page">
+<div class="page-head"><span class="eyebrow">무료 · 회원가입 없음</span><h1>QR코드 만들기</h1><p>링크나 글자를 입력하면 QR코드를 만들어 PNG로 저장할 수 있습니다.</p></div>
+<section class="panel"><label for="qr-input">링크 또는 글자</label><input id="qr-input" value="https://gussi-note.blogspot.com/" placeholder="https://example.com">
+<div class="qr-box" id="qr-box"></div>
+<div class="actions"><a class="btn" id="qr-download" href="#" download="gussitool-qr.png" hidden>QR코드 저장</a></div></section>
+<section class="content"><h2>QR코드 사용 방법</h2><p>연결할 링크를 입력하면 QR코드가 바로 만들어집니다. 저장한 이미지를 인쇄물, 블로그, 안내문에 넣으면 휴대폰 카메라로 읽을 수 있습니다.</p>
+<h2>인쇄 전에 확인하세요</h2><p>QR코드를 너무 작게 인쇄하면 인식이 어려울 수 있습니다. 사용하기 전에 다른 휴대폰으로 실제로 읽히는지 확인하세요.</p>
+<div class="faq"><h3>입력한 링크가 저장되나요?</h3><p>아니요. QR코드는 브라우저 안에서 만들어지며 입력 내용은 서버로 전송되지 않습니다.</p></div></section>
+<section class="content"><h2>다른 도구도 써보세요</h2><div class="related"><a href="character-count.html">글자수 세기</a><a href="date-calculator.html">날짜·디데이·만 나이 계산기</a><a href="special-characters.html">특수문자 복사</a></div></section>
+</div></main>
+<footer><div class="wrap footer-inner">
+<div>구씨툴 · 회원가입 없이 쓰는 무료 생활 도구</div>
+<div class="footer-links"><a href="../about.html">소개</a><a href="../privacy.html">개인정보처리방침</a><a href="https://gussi-note.blogspot.com/" target="_blank" rel="noopener">구씨 실용노트</a></div>
+</div></footer>
+<script src="../assets/qrcode.min.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
