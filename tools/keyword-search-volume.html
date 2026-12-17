@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>키워드 검색량 조회 | 구씨툴</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0F1B2D;color:#E6EDF7;font-family:'IBM Plex Sans KR',sans-serif}
+.wrap{max-width:1440px;margin:auto;padding:32px 24px 40px;display:flex;flex-direction:column;gap:20px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+h1{margin:0;font-size:30px}.sub{color:#C5D2E3;font-size:14px;margin:4px 0 0}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input,textarea{background:#182740;border:1px solid #2B4A63;border-radius:12px;color:#E6EDF7;padding:0 14px;min-height:44px;font:inherit;width:340px;max-width:100%}
+button{font:inherit;cursor:pointer}.primary{background:#14B8A6;color:#042F2E;border:0;border-radius:12px;padding:0 18px;min-height:44px;font-weight:700}
+:focus-visible{outline:3px solid #5EEAD4;outline-offset:2px}
+.date{color:#5EEAD4;border:1px solid #2B4A63;border-radius:999px;padding:8px 12px;font-size:13px;white-space:nowrap}
+.cards{display:flex;flex-wrap:wrap;gap:14px}.card{background:#182740;border-radius:18px;padding:22px 20px;flex:1 1 180px}
+.card.main{flex:2 1 420px;background:#14B8A6;color:#042F2E;border-radius:22px}
+.card span{color:#C5D2E3;font-size:14px}.card.main span{color:#042F2E}
+.card-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.card.main .avg{font-size:13px;font-weight:500}
+.big{font-size:38px;font-weight:700;line-height:1.1;margin:10px 0}.main .big{font-size:52px}
+.cards .card .big span{font-size:inherit;color:inherit}.big small{font-size:.42em;font-weight:600;margin-left:4px}
+.ratio{height:10px;background:#0D9488;border-radius:99px;overflow:hidden}.ratio i{display:block;height:100%;background:#042F2E}
+.ends{display:flex;justify-content:space-between;gap:12px;margin:10px 0 0;font-size:13px;font-weight:500}
+.panel{background:#182740;border-radius:22px;padding:22px 24px}
+.panel-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
+h2{margin:0;font-size:20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.note{color:#C5D2E3;font-size:13px}
+.sample-tag{font-size:12px;font-weight:600;color:#FDE68A;border:1px solid #6B5B1E;border-radius:999px;padding:2px 10px}
+.ghost{background:transparent;color:#5EEAD4;border:1px solid #2B4A63;border-radius:999px;padding:0 16px;min-height:40px}
+.table-wrap{overflow-x:auto}table{width:100%;min-width:760px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:16px 8px;border-bottom:1px solid #22344F;text-align:right}th{color:#C5D2E3;font-size:13px;font-weight:500}
+th:first-child,td:first-child,th.left{text-align:left}
+.sort{background:none;border:0;padding:4px 0;color:inherit;font-size:inherit;font-weight:inherit}
+.sort:hover{color:#E6EDF7}.sort .arrow{display:inline-block;width:1em;color:#5EEAD4}
+.bar-cell{display:flex;align-items:center;gap:12px}.bar{flex:1;height:8px;background:#22344F;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#2DD4BF}
+.badge{font-size:13px;font-weight:600;border-radius:6px;padding:4px 10px}.hi{color:#FCA5A5;background:#45202A}.mid{color:#FDE68A;background:#3D3518}.lo{color:#86EFAC;background:#163A2A}.none{color:#C5D2E3;background:#22344F}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pop{0%{opacity:0;transform:scale(.5)}70%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:none}}
+@keyframes glow{0%,100%{opacity:.3}50%{opacity:1}}
+.head,.card,.panel{animation:up .8s cubic-bezier(.22,1,.36,1) backwards}
+.card:nth-child(1){animation-delay:.1s}.card:nth-child(2){animation-delay:.2s}.card:nth-child(3){animation-delay:.28s}.card:nth-child(4){animation-delay:.36s}
+.panel{animation-delay:.46s}
+.card{transition:transform .35s,box-shadow .35s}.card:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(0,0,0,.32)}
+.card.main{background-image:linear-gradient(rgba(255,255,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.13) 1px,transparent 1px);background-size:24px 24px;background-color:#14B8A6}
+.bar i,.ratio i{transform-origin:0 50%;animation:grow 1.3s cubic-bezier(.22,1,.36,1) .55s backwards}
+.badge{display:inline-block;animation:pop .55s cubic-bezier(.22,1,.36,1) backwards}
+tbody tr{animation:up .7s cubic-bezier(.22,1,.36,1) backwards}
+tbody tr:hover td{background:#1E2E4A}
+.date:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#5EEAD4;margin-right:7px;animation:glow 1.8s ease-in-out infinite}
+.no-anim *{animation:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:640px){.wrap{padding:20px 14px}h1{font-size:24px}.main .big{font-size:38px}input,textarea{width:100%!important}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.card.main{grid-column:1/-1}
+.card:not(.main){padding:14px 12px}
+.card:not(.main) span{font-size:12px}
+.card:not(.main) .big{font-size:24px}
+.card:not(.main) .note{font-size:11px}}
+</style></head><body><div class="wrap">
+<div class="head"><div><h1>키워드 검색량</h1><p class="sub">네이버 월 검색량 조회 · 한 번에 5개까지 · 개인용</p></div>
+<div class="controls"><textarea id="keywords" rows="3" aria-label="키워드 입력" placeholder="키워드를 쉼표나 줄바꿈으로 나눠 입력하세요(예:서울아파트,천안분양권)" style="width:340px;max-width:100%;padding:12px 14px;line-height:1.6;resize:vertical"></textarea>
+<button class="primary" id="search">조회하기</button><span class="date" id="date"></span><span class="note" id="status" role="status"></span></div></div>
+<div class="cards">
+<div class="card main"><div class="card-top"><span>총 월 검색량</span><span class="avg" id="avg"></span></div><div class="big"><span id="total">0</span><small>회</small></div><div class="ratio"><i id="ratio"></i></div><p class="ends"><span id="mb-sum"></span><span id="pc-sum"></span></p></div>
+<div class="card"><span>조회 키워드</span><div class="big"><span id="count">0</span><small>개</small></div><p class="note" id="input-count"></p></div>
+<div class="card"><span>모바일 비중</span><div class="big"><span id="mobile-rate">0</span><small>%</small></div><p class="note" id="pc-rate"></p></div>
+<div class="card"><span>경쟁 중간 이하</span><div class="big"><span id="low-count">0</span><small>개</small></div><p class="note">광고 경쟁 기준</p></div>
+</div>
+<div class="panel"><div class="panel-head"><div><h2><span id="result-title">조회 결과</span><span class="sample-tag" id="sample-tag">예시 데이터</span></h2><p class="note" id="panel-note"></p></div>
+<div><button class="ghost" id="csv">엑셀 저장</button> <button class="ghost" id="reset">전체 초기화</button></div></div>
+<div class="table-wrap"><table><thead><tr>
+<th data-key="keyword"><button class="sort" type="button" data-key="keyword">키워드<span class="arrow"></span></button></th>
+<th data-key="pc"><button class="sort" type="button" data-key="pc">PC 조회수<span class="arrow"></span></button></th>
+<th data-key="mb"><button class="sort" type="button" data-key="mb">MB 조회수<span class="arrow"></span></button></th>
+<th data-key="total" class="left"><button class="sort" type="button" data-key="total">월 검색량<span class="arrow"></span></button></th>
+<th data-key="competition"><button class="sort" type="button" data-key="competition">경쟁<span class="arrow"></span></button></th>
+</tr></thead><tbody id="rows"></tbody></table></div></div>
+</div>
+<script>
+// 예시 데이터: 실제 네이버 숫자가 아니에요. 화면에 '예시 데이터' 표시가 붙어요.
+const sample=[
+{keyword:'글자수세기',pc:210000,mb:600000,competition:'중간'},
+{keyword:'날짜계산기',pc:120000,mb:400000,competition:'낮음'},
+{keyword:'QR코드만들기',pc:30000,mb:80000,competition:'높음'},
+{keyword:'특수문자',pc:21580,mb:61420,competition:'중간'},
+{keyword:'할인율계산기',pc:10140,mb:28860,competition:'중간'},
+{keyword:'사진용량줄이기',pc:5720,mb:16280,competition:'높음'},
+{keyword:'인스타폰트',pc:2600,mb:7400,competition:'중간'},
+{keyword:'인스타줄바꿈',pc:0,mb:0,competition:'낮음'}];
+let data=sample.map(d=>({...d})),sortKey='total',asc=false,isSample=true,queriedAt=null;
+const $=id=>document.getElementById(id);
+const num=v=>{if(typeof v==='number')return v;const n=parseInt(String(v).replace(/[^0-9]/g,''),10);return Number.isFinite(n)?n:0};
+const fmt=n=>Math.round(n).toLocaleString('ko-KR');
+// 표에 넣는 글자는 기호를 안전한 글자로 바꿔서 넣어요.
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const compRank={'낮음':1,'중간':2,'높음':3};
+const pad=n=>String(n).padStart(2,'0');
+function animateCount(el,target){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=fmt(target);return}
+ const start=performance.now();
+ (function step(now){const k=Math.min(1,(now-start)/1500),e=1-Math.pow(1-k,3);
+ el.textContent=fmt(target*e);if(k<1)requestAnimationFrame(step)})(start);
+}
+function setNumber(id,v,animate){animate?animateCount($(id),v):($(id).textContent=fmt(v))}
+function sortValue(d,k){if(k==='competition')return d.missing?9:(compRank[d.competition]||9);return d[k]}
+function render(animate=true){document.body.classList.toggle('no-anim',!animate);
+ data.forEach(d=>{d.pc=num(d.pc);d.mb=num(d.mb);d.total=d.pc+d.mb});
+ const valid=data.filter(d=>!d.missing);const total=valid.reduce((s,d)=>s+d.total,0),mb=valid.reduce((s,d)=>s+d.mb,0),pc=total-mb;
+ const rate=total?Math.round(mb/total*100):0,max=Math.max(...data.map(d=>d.total),1);
+ setNumber('total',total,animate);
+ $('avg').textContent='키워드당 평균 '+(valid.length?fmt(total/valid.length):0)+'회';
+ $('mb-sum').textContent='모바일 '+fmt(mb);
+ $('pc-sum').textContent='PC '+fmt(pc);
+ $('ratio').style.width=rate+'%';
+ $('count').textContent=data.length;
+ $('input-count').textContent='입력 '+data.length+'개'+(data.length-valid.length?' · 결과 없음 '+(data.length-valid.length)+'개':'');
+ setNumber('mobile-rate',rate,animate);
+ $('pc-rate').textContent='PC '+(total?100-rate:0)+'%';
+ $('low-count').textContent=valid.filter(d=>d.competition!=='높음').length;
+ $('result-title').textContent='조회 결과 '+data.length+'개';
+ $('sample-tag').hidden=!isSample;
+ $('panel-note').textContent=isSample?'지금 숫자는 예시예요. 키워드를 넣고 조회하기를 누르면 실제 네이버 숫자로 바뀌어요.':'제목을 누르면 정렬돼요.';
+ $('date').textContent=queriedAt?`${queriedAt.getMonth()+1}/${queriedAt.getDate()} ${pad(queriedAt.getHours())}:${pad(queriedAt.getMinutes())} 조회`:'예시';
+ document.querySelectorAll('th[data-key]').forEach(th=>{const on=th.dataset.key===sortKey;th.setAttribute('aria-sort',on?(asc?'ascending':'descending'):'none');th.querySelector('.arrow').textContent=on?(asc?'↑':'↓'):''});
+ const sorted=[...data].sort((a,b)=>{const x=sortValue(a,sortKey),y=sortValue(b,sortKey);const c=typeof x==='string'?x.localeCompare(y,'ko'):x-y;return asc?c:-c});
+ $('rows').innerHTML=sorted.map((d,i)=>{const cls=d.missing?'none':d.competition==='높음'?'hi':d.competition==='중간'?'mid':d.competition==='낮음'?'lo':'none';
+  return `<tr style="animation-delay:${0.5+i*0.08}s"><td><b>${esc(d.keyword)}</b></td><td>${fmt(d.pc)}</td><td>${fmt(d.mb)}</td><td><div class="bar-cell"><b>${fmt(d.total)}</b><div class="bar"><i style="width:${d.total/max*100}%"></i></div></div></td><td><span style="animation-delay:${1+i*0.12}s" class="badge ${cls}">${esc(d.competition)}</span></td></tr>`}).join('');
+}
+document.querySelectorAll('.sort').forEach(b=>b.onclick=()=>{const k=b.dataset.key;asc=sortKey===k?!asc:(k==='keyword'||k==='competition');sortKey=k;render(false)});
+const API='https://gussitool-keyword.lsy6056.workers.dev/';
+$('search').onclick=async()=>{
+ const words=$('keywords').value.split(/[,\n]/).map(s=>s.trim()).filter(Boolean);
+ if(!words.length){$('status').textContent='키워드를 입력해 주세요';alert('키워드를 입력해 주세요');$('keywords').focus();return}
+ if(words.length>5){alert('한 번에 5개까지 조회할 수 있어요');return}
+ $('status').textContent='조회 중...';$('search').disabled=true;
+ try{
+  const rows=[];
+  for(let i=0;i<words.length;i+=5){
+   const res=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({keywords:words.slice(i,i+5).map(w=>w.replace(/\s/g,''))})});
+   const out=await res.json();
+   if(!res.ok)throw new Error(out.error||'조회 실패');
+   rows.push(...out.rows);
+  }
+  data=words.map(w=>rows.find(d=>d.keyword.replace(/\s/g,'').toUpperCase()===w.replace(/\s/g,'').toUpperCase())||{keyword:w,pc:0,mb:0,competition:'결과 없음',missing:true});
+  isSample=false;queriedAt=new Date();sortKey='total';asc=false;
+  render();$('status').textContent='조회 완료';
+ }catch(e){$('status').textContent=e.message;alert(e.message);}
+ finally{$('search').disabled=false}
+};
+$('reset').onclick=()=>{data=sample.map(d=>({...d}));isSample=true;queriedAt=null;sortKey='total';asc=false;$('keywords').value='';$('status').textContent='';render()};
+$('csv').onclick=()=>{
+ const q=v=>/[",\n]/.test(String(v))?'"'+String(v).replace(/"/g,'""')+'"':v;
+ const csv='﻿키워드,PC 조회수,MB 조회수,월 검색량,경쟁\n'+data.map(d=>[d.keyword,d.pc,d.mb,d.pc+d.mb,d.competition].map(q).join(',')).join('\n');
+ const t=queriedAt,name=isSample||!t?'키워드대시보드_예시.csv':`키워드대시보드_${t.getFullYear()}${pad(t.getMonth()+1)}${pad(t.getDate())}_${pad(t.getHours())}${pad(t.getMinutes())}.csv`;
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=name;a.click();
+};
+render();
+</script></body></html>
