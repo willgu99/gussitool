@@ -10,12 +10,17 @@ t.textContent=msg; t.classList.add('show');
 clearTimeout(t._timer); t._timer=setTimeout(()=>t.classList.remove('show'),1600);
 }
 async function copyText(text){
-try{ await navigator.clipboard.writeText(text);}
+let copied=false;
+try{ await navigator.clipboard.writeText(text); copied=true; }
 catch(e){
-const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta);
-ta.select(); document.execCommand('copy'); ta.remove();
+const ta=document.createElement('textarea');
+try{
+ta.value=text; document.body.appendChild(ta);
+ta.select(); copied=document.execCommand('copy')===true;
+}catch(e){ copied=false; }
+finally{ ta.remove(); }
 }
-toast('복사했어요');
+toast(copied?'복사했어요':'복사하지 못했어요. 길게 눌러 복사해 주세요.');
 }
 function bindCopyButtons(scope=document){
 $$('[data-copy-target]',scope).forEach(btn=>{
@@ -29,9 +34,10 @@ copyText(el.value?? el.textContent.trim());
 /* 특수문자 */
 function initSpecial(){
 const box=$('#special-box'); if(!box) return;
+const hearts='♥ ♡ ❤ 💛 💚 💙 💜 🖤 🤍', stars='★ ☆ ✦ ✧ ✶ ✷ ✸ ✹ ✺';
 const data={
 '자주 쓰는 기호':'★ ☆ ♥ ♡ ✓ ✔ ✕ ● ○ ■ □ ▲ △ ◆ ◇ → ← ↑ ↓ ↔ ⇒ ※ ‼ ⁉',
-'하트와 별':'♥ ♡ ❤ 💛 💚 💙 💜 🖤 🤍 ★ ☆ ✦ ✧ ✶ ✷ ✸ ✹ ✺',
+'하트와 별':hearts+' '+stars,
 '화살표':'→ ← ↑ ↓ ↔ ↕ ⇒ ⇐ ⇑ ⇓ ➜ ➤ ➔ ➙ ➚ ➘ ↪ ↩ ⤴ ⤵',
 '체크와 표시':'✓ ✔ ☑ ✕ ✖ ✗ ☒ ☐ ☀ ☁ ☂ ☃ ♨ ♪ ♫ ☎ ✉ ✂ ✎',
 '숫자 원문자':'① ② ③ ④ ⑤ ⑥ ⑦ ⑧ ⑨ ⑩ ⑪ ⑫ ⑬ ⑭ ⑮ ⑯ ⑰ ⑱ ⑲ ⑳',
@@ -40,12 +46,14 @@ const data={
 '수학 기호':'+ − × ÷ = ≠ < > ≤ ≥ ± ∞ √ π ∑ ∏ ∫ ∂ ∆ ∇ ∈ ∉'
 };
 const only=box.dataset.category;
+if(only==='하트') data[only]=hearts;
+if(only==='별') data[only]=stars;
 Object.entries(data).forEach(([name,chars])=>{
 if(only&&name!==only) return;
 const sec=document.createElement('section'); sec.className='category';
 sec.innerHTML=`<h2>${name}</h2><div class="chars"></div>`;
 const grid=$('.chars',sec);
-chars.split(' ').forEach(ch=>{
+chars.trim().split(/\s+/).filter(Boolean).forEach(ch=>{
 const b=document.createElement('button'); b.type='button'; b.className='char-btn';
 b.textContent=ch; b.title=ch+' 복사'; b.setAttribute('aria-label',ch+' 복사');
 b.addEventListener('click',()=>copyText(ch)); grid.appendChild(b);
@@ -55,8 +63,9 @@ box.appendChild(sec);
 }
 
 /* 인스타 글씨체 */
-function mapRange(text, upperStart, lowerStart, digitStart){
+function mapRange(text, upperStart, lowerStart, digitStart, exceptions={}){
 return [...text].map(ch=>{
+if(exceptions[ch]) return exceptions[ch];
 const c=ch.codePointAt(0);
 if(c>=65&&c<=90&&upperStart) return String.fromCodePoint(upperStart+c-65);
 if(c>=97&&c<=122&&lowerStart) return String.fromCodePoint(lowerStart+c-97);
@@ -68,10 +77,10 @@ function initFont(){
 const input=$('#font-input'), box=$('#font-results'); if(!input||!box) return;
 const styles=[
 ['굵게',t=>mapRange(t,0x1D400,0x1D41A,0x1D7CE)],
-['기울임',t=>mapRange(t,0x1D434,0x1D44E,null)],
+['기울임',t=>mapRange(t,0x1D434,0x1D44E,null,{h:'ℎ'})],
 ['굵은 기울임',t=>mapRange(t,0x1D468,0x1D482,null)],
-['필기체',t=>mapRange(t,0x1D49C,0x1D4B6,null)],
-['이중선',t=>mapRange(t,0x1D538,0x1D552,0x1D7D8)],
+['필기체',t=>mapRange(t,0x1D49C,0x1D4B6,null,{B:'ℬ',E:'ℰ',F:'ℱ',H:'ℋ',I:'ℐ',L:'ℒ',M:'ℳ',R:'ℛ',e:'ℯ',g:'ℊ',o:'ℴ'})],
+['이중선',t=>mapRange(t,0x1D538,0x1D552,0x1D7D8,{C:'ℂ',H:'ℍ',N:'ℕ',P:'ℙ',Q:'ℚ',R:'ℝ',Z:'ℤ'})],
 ['산세리프',t=>mapRange(t,0x1D5A0,0x1D5BA,0x1D7E2)],
 ['산세리프 굵게',t=>mapRange(t,0x1D5D4,0x1D5EE,0x1D7EC)],
 ['타자기',t=>mapRange(t,0x1D670,0x1D68A,0x1D7F6)],
@@ -145,15 +154,40 @@ function initDiscount(){
 const ids=['price','discount-rate','coupon','shipping'];
 if(!$('#price')) return;
 function render(){
-const price=+$('#price').value||0, rate=Math.min(100,Math.max(0,+$('#discount-rate').value||0));
-const coupon=+$('#coupon').value||0, shipping=+$('#shipping').value||0;
-const afterRate=price*(1-rate/100);
-const final=Math.max(0,afterRate-coupon)+shipping;
-const saved=Math.max(0,price+shipping-final);
+// 할인율을 분수로 읽어 0.5원 경계에서 소수 오차를 피한다.
+function decimal(id){
+const input=$('#'+id), raw=input.value;
+if(input.validity?.badInput||(!raw&&id==='price')) return null;
+const match=(raw||'0').match(/^(\d*)(?:\.(\d+))?(?:e([+-]?\d+))?$/i);
+if(!match||raw.length>400||!Number.isFinite(Number(raw))) return null;
+const [,whole,fraction='',power='0']=match;
+const scale=fraction.length-Number(power);
+if(Math.abs(scale)>400) return null;
+return [BigInt(whole+fraction)*10n**BigInt(Math.max(0,-scale)),10n**BigInt(Math.max(0,scale))];
+}
+function amount(id){
+const pair=decimal(id);
+if(!pair||pair[0]%pair[1]) return NaN;
+return Number(pair[0]/pair[1]);
+}
+function warn(message){
+$('#discount-final').textContent=$('#discount-saved').textContent=$('#discount-effective').textContent='-';
+$('#discount-detail').textContent=message;
+}
+const price=amount('price'), coupon=amount('coupon'), shipping=amount('shipping');
+if(!$('#price').value) return warn('원래 가격을 입력해 주세요.');
+if(![price,coupon,shipping,price+shipping].every(Number.isSafeInteger))
+return warn('금액은 0원 이상으로 원 단위까지 입력해 주세요. 너무 큰 금액은 계산할 수 없어요.');
+const rate=decimal('discount-rate');
+if(!rate||rate[0]>100n*rate[1]) return warn('할인율은 0~100%로 입력해 주세요.');
+const total=100n*rate[1];
+const afterRate=Number((BigInt(price)*(total-rate[0])+total/2n)/total);
+const used=Math.min(afterRate,coupon);
+const product=afterRate-used, final=product+shipping, saved=price-product;
 $('#discount-final').textContent=money(final);
 $('#discount-saved').textContent=money(saved);
 $('#discount-effective').textContent=price? (saved/(price+shipping)*100).toFixed(1)+'%':'0%';
-$('#discount-detail').textContent=`할인 후 ${money(afterRate)}에서 쿠폰 ${money(coupon)}을 빼고 배송비 ${money(shipping)}을 더했어요.`;
+$('#discount-detail').textContent=`할인 후 ${money(afterRate)}에서 쿠폰 ${money(used)}을 빼고 배송비 ${money(shipping)}을 더했어요.`;
 }
 ids.forEach(id=>$('#'+id).addEventListener('input',render)); render();
 }
@@ -161,63 +195,97 @@ ids.forEach(id=>$('#'+id).addEventListener('input',render)); render();
 /* 이미지 압축 */
 function initImage(){
 const file=$('#image-file'); if(!file) return;
-let img=null, originalSize=0, resultUrl='';
+let img=null, originalSize=0, sourceUrl='', resultUrl='', job=0;
 const run=$('#image-run'), download=$('#image-download');
+const orig=$('#image-original'), res=$('#image-result'), info=$('#image-result-info');
+function clearResult(message=''){
+job++;
+if(resultUrl) URL.revokeObjectURL(resultUrl);
+resultUrl='';
+res.removeAttribute('src'); download.removeAttribute('href');
+res.hidden=download.hidden=true;
+info.textContent=message;
+}
+function reset(){
+clearResult();
+if(sourceUrl) URL.revokeObjectURL(sourceUrl);
+sourceUrl=''; img=null; run.disabled=true;
+orig.removeAttribute('src'); orig.hidden=true;
+$('#image-info').textContent='';
+}
+window.addEventListener('pagehide',e=>{if(!e.persisted) reset();});
 file.addEventListener('change',()=>{
+reset();
 const f=file.files[0]; if(!f) return;
+const next=new Image();
+img=next;
+next.onerror=()=>{
+if(img!==next) return;
+reset(); info.textContent='사진을 읽지 못했어요. 다른 사진을 골라 주세요.';
+};
+next.onload=()=>{
+if(img!==next) return;
+if(!next.naturalWidth||!next.naturalHeight) return next.onerror();
 originalSize=f.size;
-const url=URL.createObjectURL(f); img=new Image();
-img.onload=()=>{
-const orig=$('#image-original'); orig.src=url; orig.hidden=false;
-const res=$('#image-result'); res.removeAttribute('src'); res.hidden=true;
-$('#image-result-info').textContent=''; download.hidden=true;
-$('#image-info').textContent=`원본 ${img.naturalWidth}×${img.naturalHeight}px · ${(f.size/1024).toFixed(1)}KB`;
+orig.src=sourceUrl; orig.hidden=false;
+$('#image-info').textContent=`원본 ${next.naturalWidth}×${next.naturalHeight}px · ${(f.size/1024).toFixed(1)}KB`;
 run.disabled=false;
 };
-img.src=url;
+try{ sourceUrl=URL.createObjectURL(f); next.src=sourceUrl; }
+catch(e){ next.onerror(); }
 });
 run.addEventListener('click',()=>{
-if(!img) return;
-const maxWidth=+$('#image-width').value||1600;
-const quality=(+$('#image-quality').value||80)/100;
+if(!img||run.disabled) return;
+clearResult();
+const current=job;
+const maxWidth=Number($('#image-width').value), quality=Number($('#image-quality').value);
+if(!Number.isInteger(maxWidth)||maxWidth<100||maxWidth>16384)
+return clearResult('가로 폭은 100~16,384픽셀 사이의 정수로 입력해 주세요.');
+if(!(quality>=10&&quality<=100)) return clearResult('품질은 10~100%로 입력해 주세요.');
 const type=$('#image-format').value;
-const scale=Math.min(1,maxWidth/img.naturalWidth);
+const failed='사진을 만들지 못했어요. 폭을 줄이거나 다른 사진을 골라 주세요.';
+try{
 const canvas=document.createElement('canvas');
-canvas.width=Math.round(img.naturalWidth*scale);
-canvas.height=Math.round(img.naturalHeight*scale);
+canvas.width=Math.min(maxWidth,img.naturalWidth);
+canvas.height=Math.max(1,Math.round(img.naturalHeight*canvas.width/img.naturalWidth));
 const ctx=canvas.getContext('2d');
 if(type==='image/jpeg'){ ctx.fillStyle='#fff'; ctx.fillRect(0,0,canvas.width,canvas.height);}
 ctx.drawImage(img,0,0,canvas.width,canvas.height);
 canvas.toBlob(blob=>{
-if(resultUrl) URL.revokeObjectURL(resultUrl);
+if(current!==job) return;
+const ext={'image/jpeg':'jpg','image/webp':'webp','image/png':'png'}[blob?.type];
+if(!blob?.size||!ext) return clearResult(failed);
+try{
 resultUrl=URL.createObjectURL(blob);
-const resImg=$('#image-result'); resImg.src=resultUrl; resImg.hidden=false;
-const ext=type==='image/png'?'png':type==='image/webp'?'webp':'jpg';
+res.src=resultUrl; res.hidden=false;
 download.href=resultUrl; download.download='gussitool-image.'+ext; download.hidden=false;
-const saved=originalSize? Math.max(0,(1-blob.size/originalSize)*100):0;
-$('#image-result-info').textContent=`결과 ${canvas.width}×${canvas.height}px · ${(blob.size/1024).toFixed(1)}KB · 원본보다 ${saved.toFixed(1)}% 작아요`;
-},type,quality);
+const diff=blob.size-originalSize;
+const change=diff===0?'원본과 같아요':originalSize?`원본보다 ${(Math.abs(diff)*100/originalSize).toFixed(1)}% ${diff>0?'커요':'작아요'}`:'';
+info.textContent=`결과 ${canvas.width}×${canvas.height}px · ${(blob.size/1024).toFixed(1)}KB · ${change}`;
+}catch(e){ clearResult(failed); }
+},type,quality/100);
+}catch(e){ clearResult(failed); }
 });
 }
 
 /* QR코드 */
 function initQr(){
 const input=$('#qr-input'); if(!input||typeof qrcode==='undefined') return;
-let dataUrl='';
+qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];
 function render(){
-const text=input.value.trim();
+const text=input.value;
 const box=$('#qr-box'), download=$('#qr-download');
-if(!text){ box.innerHTML='<span class="small">링크나 글자를 입력해 주세요.</span>'; download.hidden=true; return;}
+if(!text.trim()){ box.innerHTML='<span class="small">링크나 글자를 입력해 주세요.</span>'; download.hidden=true; return;}
 try{
 const qr=qrcode(0,'M'); qr.addData(text); qr.make();
-const count=qr.getModuleCount(), size=320, cell=Math.floor(size/count), canvasSize=cell*count;
+const count=qr.getModuleCount(), side=count+8, cell=Math.floor(320/side), canvasSize=cell*side;
 const canvas=document.createElement('canvas'); canvas.width=canvas.height=canvasSize;
 const ctx=canvas.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,canvasSize,canvasSize);
 ctx.fillStyle='#263238';
-for(let r=0;r<count;r++) for(let c=0;c<count;c++) if(qr.isDark(r,c)) ctx.fillRect(c*cell,r*cell,cell,cell);
+for(let r=0;r<count;r++) for(let c=0;c<count;c++) if(qr.isDark(r,c)) ctx.fillRect((c+4)*cell,(r+4)*cell,cell,cell);
 box.innerHTML=''; canvas.className='preview'; box.appendChild(canvas);
-dataUrl=canvas.toDataURL('image/png');
-download.href=dataUrl; download.hidden=false;
+download.href=canvas.toDataURL('image/png');
+download.hidden=false;
 }catch(e){
 box.innerHTML='<span class="small">내용이 너무 길어요. 짧게 줄여 주세요.</span>'; download.hidden=true;
 }
@@ -226,28 +294,53 @@ input.addEventListener('input',render); render();
 }
 
 /* 날짜 계산기 */
-function parseDate(v){ const [y,m,d]=v.split('-').map(Number); return new Date(y,m-1,d);}
+function parseDate(v){
+if(!v) return null;
+const [y,m,d]=v.split('-').map(Number);
+const date=new Date(0); date.setUTCFullYear(y,m-1,d);
+return Number.isFinite(date.getTime())?date:null;
+}
 function initDate(){
 if(!$('#date-start')) return;
-const today=new Date(); const iso=d=>d.toISOString().slice(0,10);
-$('#date-start').value=iso(today); $('#date-end').value=iso(today); $('#dday-target').value=iso(today);
+function localDay(){
+const d=new Date(), pad=n=>String(n).padStart(2,'0');
+return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+}
+let today=localDay();
+const defaults=new Set(['date-start','date-end','dday-target']);
+defaults.forEach(id=>$('#'+id).value=today);
 function render(){
+const current=localDay();
+if(today!==current){
+today=current;
+defaults.forEach(id=>$('#'+id).value=today);
+}
 const s=parseDate($('#date-start').value), e=parseDate($('#date-end').value);
-const diff=Math.round((e-s)/86400000);
+const prompt='날짜를 입력해 주세요.';
+if(!s||!e){
+$('#date-diff').textContent=prompt;
+$('#date-diff-detail').textContent='';
+}else{
+const diff=(e-s)/86400000;
 $('#date-diff').textContent=fmt(Math.abs(diff))+'일';
 $('#date-diff-detail').textContent=diff===0?'같은 날짜예요.':diff>0?`시작일에서 ${fmt(diff)}일 뒤예요.`:`시작일보다 ${fmt(-diff)}일 전이에요.`;
-const target=parseDate($('#dday-target').value);
-const base=new Date(today.getFullYear(),today.getMonth(),today.getDate());
-const dd=Math.round((target-base)/86400000);
-$('#dday-result').textContent=dd===0?'D-Day':dd>0?'D-'+fmt(dd):'D+'+fmt(-dd);
-const birthVal=$('#birth-date').value;
-if(birthVal){
-const b=parseDate(birthVal); let age=base.getFullYear()-b.getFullYear();
-if(base<new Date(base.getFullYear(),b.getMonth(),b.getDate())) age--;
-$('#age-result').textContent=fmt(age)+'세';
+}
+const target=parseDate($('#dday-target').value), base=parseDate(today);
+const dd=(target-base)/86400000;
+$('#dday-result').textContent=!target?prompt:dd===0?'D-Day':dd>0?'D-'+fmt(dd):'D+'+fmt(-dd);
+const b=parseDate($('#birth-date').value), ageResult=$('#age-result');
+if(!b) ageResult.textContent='생년월일을 입력해 주세요.';
+else if(b>base) ageResult.textContent='오늘이나 이전 날짜를 입력해 주세요.';
+else{
+let age=base.getUTCFullYear()-b.getUTCFullYear();
+if(base.getUTCMonth()<b.getUTCMonth()||(base.getUTCMonth()===b.getUTCMonth()&&base.getUTCDate()<b.getUTCDate())) age--;
+ageResult.textContent=fmt(age)+'세';
 }
 }
-['date-start','date-end','dday-target','birth-date'].forEach(id=>$('#'+id).addEventListener('input',render));
+[...defaults,'birth-date'].forEach(id=>$('#'+id).addEventListener('input',()=>{defaults.delete(id); render();}));
+document.addEventListener('visibilitychange',render);
+window.addEventListener('pageshow',render);
+window.addEventListener('focus',render);
 render();
 }
 
@@ -256,7 +349,7 @@ function initUnit(){
 const kind=$('#unit-kind'); if(!kind) return;
 const UNITS={
 length:{cm:['cm',1],inch:['인치',2.54],ft:['피트',30.48],m:['m',100]},
-weight:{kg:['kg',1],lb:['파운드',0.45359237],oz:['온스',0.0283495231],g:['g',0.001]},
+weight:{kg:['kg',1],lb:['파운드',0.45359237],oz:['온스',0.028349523125],g:['g',0.001]},
 area:{pyeong:['평',1],m2:['㎡',0.3025]},
 temp:{c:['섭씨(℃)',null],f:['화씨(℉)',null]}
 };
@@ -270,6 +363,7 @@ from.add(new Option(label,k)); to.add(new Option(label,k));
 to.selectedIndex=1;
 }
 function convert(v,f,t){
+if(f===t) return v;
 if(kind.value==='temp'){
 const c=f==='c'?v:(v-32)*5/9;
 return t==='c'?c:c*9/5+32;
@@ -277,14 +371,25 @@ return t==='c'?c:c*9/5+32;
 return v*UNITS[kind.value][f][1]/UNITS[kind.value][t][1];
 }
 function render(){
-const v=parseFloat(val.value);
-if(isNaN(v)){ $('#unit-result').textContent='-'; return; }
-const r=convert(v,from.value,to.value);
-const fl=UNITS[kind.value][from.value][0], tl=UNITS[kind.value][to.value][0];
-$('#unit-result').textContent=`${fmt(v)}${fl} = ${r.toLocaleString('ko-KR',{maximumFractionDigits:4})}${tl}`;
-$('#unit-detail').textContent='아래에서 다른 단위로 바꾼 값도 한 번에 볼 수 있어요.';
-$('#unit-all').innerHTML=Object.entries(UNITS[kind.value]).map(([k,[label]])=>
-`<div class="stat"><b>${convert(v,from.value,k).toLocaleString('ko-KR',{maximumFractionDigits:4})}</b><span>${label}</span></div>`).join('');
+const v=Number(val.value), result=$('#unit-result'), detail=$('#unit-detail'), all=$('#unit-all');
+const units=UNITS[kind.value];
+result.textContent=detail.textContent=all.innerHTML='';
+if(val.validity?.badInput){ result.textContent='계산할 수 있는 숫자를 입력해 주세요.'; return; }
+if(!val.value) return;
+const values=Object.keys(units).map(k=>[k,convert(v,from.value,k)]);
+if(!Number.isFinite(v)||values.some(([,n])=>!Number.isFinite(n))){
+result.textContent='값이 너무 커요. 더 작은 값을 입력해 주세요.'; return;
+}
+function display(k,n){
+const a=Math.abs(n);
+if(k===from.value) return n.toLocaleString('ko-KR',{maximumFractionDigits:20});
+if(a!==0&&a<1e-9) return n.toExponential(3);
+return n.toLocaleString('ko-KR',a<1?{maximumSignificantDigits:5}:{maximumFractionDigits:4});
+}
+result.textContent=`${display(from.value,v)}${units[from.value][0]} = ${display(to.value,convert(v,from.value,to.value))}${units[to.value][0]}`;
+detail.textContent='아래에서 다른 단위로 바꾼 값도 한 번에 볼 수 있어요.';
+all.innerHTML=values.map(([k,n])=>
+`<div class="stat"><b>${display(k,n)}</b><span>${units[k][0]}</span></div>`).join('');
 }
 kind.addEventListener('change',()=>{fill();render();});
 [from,to,val].forEach(el=>el.addEventListener('input',render));
@@ -303,7 +408,7 @@ const board=$('.board'); if(!board) return;
 const valid=v=>/^[1-8]$/.test(v||'');
 let target='1', reason='';
 const fromLink=new URLSearchParams(location.search).get('k');
-if(fromLink&&TOOL_NAMES[fromLink]){ location.replace('tools/'+TOOL_NAMES[fromLink]+'.html'); return; }
+if(fromLink&&Object.prototype.hasOwnProperty.call(TOOL_NAMES,fromLink)){ location.replace('tools/'+TOOL_NAMES[fromLink]+'.html'); return; }
 let saved=''; try{ saved=localStorage.getItem('gussitool-last-tool')||''; }catch(e){}
 if(valid(fromLink)){ target=fromLink; reason='블로그에서 고른 도구'; }
 else if(valid(saved)){ target=saved; reason='지난번에 쓴 도구'; }

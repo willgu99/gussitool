@@ -90,6 +90,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--enter);outline-o
 .font-row output{overflow-wrap:anywhere;color:var(--ink);font-size:1.08rem}
 .small{color:var(--mute);font-size:.92rem}
 .preview{max-width:100%;border-radius:12px;background:#fff;box-shadow:0 6px 0 var(--edge)}
+.qr-box .preview{border-radius:0}
 .qr-box{display:grid;place-items:center;padding:24px;background:var(--cap);border-radius:12px;box-shadow:0 6px 0 var(--edge);margin-top:20px;min-height:300px}
 .content{max-width:880px;margin:34px auto 0;background:var(--cap);border-radius:16px;padding:30px 34px;box-shadow:0 7px 0 var(--edge)}
 .content h2{font-family:"Paperlogy",sans-serif;margin:28px 0 9px;color:var(--ink);font-size:1.35rem;font-weight:700;letter-spacing:-.02em}
