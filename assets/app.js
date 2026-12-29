@@ -156,7 +156,7 @@ if(!$('#price')) return;
 function render(){
 // 할인율을 분수로 읽어 0.5원 경계에서 소수 오차를 피한다.
 function decimal(id){
-const input=$('#'+id), raw=input.value;
+const input=$('#'+id), raw=input.value.replace(/^(\d{1,3}(?:,\d{3})+)(?=\.|$)/, group=>group.replaceAll(',', ''));
 if(input.validity?.badInput||(!raw&&id==='price')) return null;
 const match=(raw||'0').match(/^(\d*)(?:\.(\d+))?(?:e([+-]?\d+))?$/i);
 if(!match||raw.length>400||!Number.isFinite(Number(raw))) return null;
@@ -170,7 +170,16 @@ const pair=decimal(id);
 if(!pair||pair[0]%pair[1]) return NaN;
 return Number(pair[0]/pair[1]);
 }
+const detail=$('#discount-detail');
+function breakdown(values){
+  if(!$('#after-rate')) return;
+  detail.hidden=!!values;
+  ['after-rate','used-coupon','delivery'].forEach((id,i)=>{
+    $('#'+id).textContent=values?values[i]:'—';
+  });
+}
 function warn(message){
+breakdown(null);
 $('#discount-final').textContent=$('#discount-saved').textContent=$('#discount-effective').textContent='-';
 $('#discount-detail').textContent=message;
 }
@@ -184,12 +193,59 @@ const total=100n*rate[1];
 const afterRate=Number((BigInt(price)*(total-rate[0])+total/2n)/total);
 const used=Math.min(afterRate,coupon);
 const product=afterRate-used, final=product+shipping, saved=price-product;
+breakdown([money(afterRate),'−'+money(used),'+'+money(shipping)]);
 $('#discount-final').textContent=money(final);
 $('#discount-saved').textContent=money(saved);
 $('#discount-effective').textContent=price? (saved/(price+shipping)*100).toFixed(1)+'%':'0%';
 $('#discount-detail').textContent=`할인 후 ${money(afterRate)}에서 쿠폰 ${money(used)}을 빼고 배송비 ${money(shipping)}을 더했어요.`;
 }
-ids.forEach(id=>$('#'+id).addEventListener('input',render)); render();
+const form=$('#price').form;
+function fitReceipt(){
+  if(!form) return;
+  for(const id of ids){
+    const input=$('#'+id);
+    input.style.fontSize='';
+    input.style.paddingInlineStart='';
+    if(input.scrollWidth>input.clientWidth){
+      input.style.paddingInlineStart='2px';
+      let size=16;
+      while(size>10 && input.scrollWidth>input.clientWidth)
+        input.style.fontSize=(size-=0.5)+'px';
+    }
+  }
+  for(const id of ['discount-final','discount-saved']){
+    const node=$('#'+id);
+    node.style.fontSize='';
+    node.style.whiteSpace='nowrap';
+    let size=parseFloat(getComputedStyle(node).fontSize);
+    while(size>13 && node.scrollWidth>node.clientWidth) node.style.fontSize=--size+'px';
+    node.style.whiteSpace='';
+  }
+}
+function update(){ render(); fitReceipt(); }
+ids.forEach(id=>{
+  const field=$('#'+id);
+  field.addEventListener('input',update);
+  if(!form || id==='discount-rate') return;
+  field.addEventListener('focus',()=>{
+    if(/^\d{1,3}(,\d{3})+$/.test(field.value)) field.value=field.value.replaceAll(',','');
+    fitReceipt();
+    field.select();
+  });
+  field.addEventListener('blur',()=>{
+    if(/^\d+$/.test(field.value) && Number.isSafeInteger(+field.value))
+      field.value=Number(field.value).toLocaleString('ko-KR');
+    fitReceipt();
+  });
+});
+if(form){
+  form.addEventListener('submit',event=>event.preventDefault());
+  form.addEventListener('reset',()=>setTimeout(update,0));
+  window.addEventListener('resize',fitReceipt);
+  document.fonts.ready.then(fitReceipt);
+}
+update();
+
 }
 
 /* 이미지 압축 */
@@ -411,7 +467,7 @@ const fromLink=new URLSearchParams(location.search).get('k');
 if(fromLink&&Object.prototype.hasOwnProperty.call(TOOL_NAMES,fromLink)){ location.replace('tools/'+TOOL_NAMES[fromLink]+'.html'); return; }
 let saved=''; try{ saved=localStorage.getItem('gussitool-last-tool')||''; }catch(e){}
 if(valid(fromLink)){ target=fromLink; reason='블로그에서 고른 도구'; }
-else if(valid(saved)){ target=saved; reason='지난번에 쓴 도구'; }
+else if(valid(saved)){ target=saved; reason='최근 사용'; }
 $$('.key[data-k]',board).forEach(k=>k.classList.toggle('enter',k.dataset.k===target));
 if(reason){
 const key=$(`.key[data-k="${target}"]`,board);

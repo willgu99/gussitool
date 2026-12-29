@@ -1,0 +1,101 @@
+/* 확정 시안의 공통 헤더, 카드, 영수증과 하단 링크는 discount.css에서 불러온다. */
+[hidden]{display:none!important}
+h1 svg{flex:none}
+p{display:block}
+.small{font-size:13px;color:#49536b;margin:8px 0}
+section h2{margin-bottom:10px}
+label{display:block;margin:0 0 5px}
+input,textarea,select{
+  display:block;width:100%;min-width:0;max-width:100%;margin:0;padding:7px 8px;
+  font:400 16px Pretendard,sans-serif;color:inherit;background:white;
+  border-radius:7px;border:1px solid #929bb2;height:42px;text-align:left
+}
+input[type=number]{text-align:right}
+input[type=file]{font-size:14px}
+textarea{height:128px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid #fa7700;outline-offset:-2px}
+.row,.row3,.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.row3{grid-template-columns:1.15fr 1fr 1fr}
+.row3>*{min-width:0}
+.row+.row,.actions,.limit-box{margin-top:12px}
+.actions,.mode-row{display:flex;flex-wrap:wrap;gap:8px}
+.btn,.mode-btn,.char-btn{
+  display:inline-flex;justify-content:center;align-items:center;min-height:44px;
+  padding:7px 12px;border-radius:7px;text-decoration:none;color:#0d1630;
+  background:#fa7700;font:500 14px Pretendard,sans-serif;cursor:pointer
+}
+.mode-btn,.secondary,.char-btn{background:#fff;border:1px solid #bbc2d0}
+.mode-btn.active,.char-btn:hover,.mode-btn:hover,.secondary:hover{background:#fff0de;border-color:#fa7700}
+.mode-btn.active{box-shadow:inset 0 0 0 1px #fa7700}
+.btn:disabled{opacity:.55;cursor:default}
+.mode-row{margin-bottom:12px}
+.mode-btn{flex:auto;padding:5px;font-size:13px}
+article h2,.result>div:first-child{font:500 16px Pretendard,sans-serif;border-bottom:1px dashed #b5bcd1;padding-bottom:10px;margin-bottom:10px}
+article .small,article label{color:#e1e7f4}
+article .small:empty{display:none}
+.result strong{display:block;text-align:right;font-size:clamp(20px,5vw,28px);word-break:keep-all}
+.stat{background:#243359;text-align:center;padding:9px 3px;border-radius:8px;font-size:13px}
+.stat b{margin:0 0 4px;font-size:20px}
+.unit-converter .stats{margin-top:10px}
+.unit-converter select{font-size:14px;padding-inline:4px}
+.unit-converter section .row:first-child{grid-template-columns:1.55fr 1fr}
+.limit-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.limit-head strong{font-size:16px;color:#0d1630}
+.limit-bar{background:#e2e6ed;height:7px;border-radius:6px;overflow:hidden;margin-top:8px}
+.limit-bar i{display:block;height:100%;padding:0}
+.limit-bar .over{background:#b52323}
+.preview{max-width:100%;height:auto;border-radius:6px}
+.photo-size-reducer article .row>div{background:#243359;border-radius:8px;padding:10px;min-height:100px}
+.qr-box{display:grid;place-items:center;grid-template-columns:minmax(0,1fr)}
+.qr-box canvas{width:min(100%,224px);background:white;border-radius:0}
+.qr-code .actions{justify-content:center}
+.font-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;background:#243359;border-radius:8px;padding:10px}
+.font-row+.font-row{margin-top:8px}
+.font-row .small{margin:0 0 4px}
+.font-row output{color:#ffcc80;font-size:18px}
+.category{padding:0;border:0;margin-top:16px}
+.category h2{font:700 16px Paperlogy,sans-serif}
+.chars{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px}
+.char-btn{padding:0;font-size:21px;min-height:46px}
+.char-btn:active{background:#ffcc80}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0e1734;color:white;border-radius:10px;padding:12px 18px;opacity:0;pointer-events:none}
+.toast.show{opacity:1}
+details h2,details h3{display:block;font:700 16px Paperlogy,sans-serif;margin:18px 0 6px}
+details li,details p{font-size:14px}
+details ul,details ol{padding-left:20px}
+details+details{margin-top:14px}
+body[class^="special-"] details{margin-top:16px}
+@media(max-width:799px){
+  .date-calculator article{padding-block:10px 13px}
+  .date-calculator input{font-size:14px;padding:4px}
+  .date-calculator .result strong{font-size:19px}
+  .date-calculator .small{margin-bottom:0}
+  .date-calculator .cards:not(:first-of-type) section{display:flex;align-items:center;gap:8px}
+  .date-calculator .cards:not(:first-of-type) section h2{margin:0;flex:1}
+  .date-calculator .cards:not(:first-of-type) label{margin:0}
+  .date-calculator .cards:not(:first-of-type) input{width:49%}
+  .character-count .mode-row{gap:4px}
+  .character-count .mode-btn{font-size:12px;padding:4px}
+  .photo-size-reducer select{padding-inline:3px}
+}
+@media(min-width:800px){
+  .cards>section,.date-calculator article,.unit-converter article{display:flex;flex-direction:column;justify-content:center;min-width:0}
+  .insta-font .cards{align-items:start}
+  .insta-font .cards>section{position:sticky;top:16px}
+  .small,.stat,.mode-btn,.btn,details p{font-size:15px}
+  .stat{padding:16px 6px}
+  .stat b{font-size:24px}
+  textarea{height:200px}
+  .qr-box canvas{width:min(100%,320px)}
+  .category{margin-block:24px}
+  .char-btn{min-height:50px}
+  .chars{grid-template-columns:repeat(auto-fill,minmax(50px,1fr))}
+}
+.cards>section{margin-top:0}
+.related svg{display:none}
+@media(max-width:799px){
+  .special-characters .mode-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.cards>article{border-radius:10px}
+.cards>article::after{content:none}
+@media(max-width:799px){.cards>article{margin-bottom:12px}}

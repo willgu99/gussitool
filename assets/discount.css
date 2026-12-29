@@ -1,0 +1,81 @@
+@font-face{font-family:"Paperlogy";src:url("fonts/Paperlogy-7Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Paperlogy";src:url("fonts/Paperlogy-8ExtraBold.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:"Pretendard";src:url("fonts/Pretendard-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Pretendard";src:url("fonts/Pretendard-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+*{box-sizing:border-box}
+body{margin:auto;background:#fff9f3;color:#0d1630;font:14px Pretendard}
+main{max-width:560px;margin:auto;background:#fff9f3;padding:0 14px 22px}
+header,h2,p,summary{display:flex;align-items:center;justify-content:space-between;margin:0}
+header{background:white;margin:0 -14px;padding:10px 16px;border-bottom:1px solid #eee}
+i{background:#f87208;color:white;border-radius:7px;padding:4px 7px;font-style:normal}
+h1{font:800 24px Paperlogy;letter-spacing:-.02em;display:flex;gap:10px;align-items:center;margin:15px 3px}
+form,section,details{background:white;border:1px solid #cbd0d8;border-radius:10px;padding:13px}
+h2{font-size:16px}
+button{background:none;border:none;color:inherit;font:inherit;font-size:14px;padding:6px}
+em{color:#fa7000;font-style:normal}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;margin-top:9px}
+label{font-size:13px}
+input{font:16px Pretendard;text-align:right;border:1px solid #929bb2;border-radius:7px;width:100%;height:40px;margin-top:4px;padding:8px;outline-color:#ff7800}
+article{background:#0e1734;color:white;margin:12px 0 17px;padding:13px 14px 16px;border-radius:10px 10px 0 0;position:relative}
+article:after{content:'';position:absolute;top:99%;left:0;width:100%;height:8px;background:radial-gradient(circle at top,#0e1734 7px,transparent 7.5px) 0 0/18px 8px}
+strong,b{color:#ffcc80;font-size:21px}
+strong{font-size:clamp(28px,7.5vw,32px)}
+article h2{border-bottom:1px dashed #b5bcd1;padding-bottom:10px;margin-bottom:8px}
+p{line-height:1.7;font-size:13px}
+article .grid{background:#243359;border-radius:8px;text-align:center;padding:9px 0;font-size:13px}
+b{display:block;margin-top:4px}
+span+span{border-left:1px solid #8790a5}
+summary{font-weight:bold}
+details{line-height:1.6}
+
+body{word-break:keep-all;overflow-wrap:anywhere}
+[hidden]{display:none}
+a{color:inherit}
+header a,button,summary{cursor:pointer;display:flex;align-items:center;min-height:44px;text-decoration:none}
+header{padding-block:4px}
+i,em{background:#fa7700;color:#0d1630}
+em{background:none;color:#ad4900;margin-right:5px}
+h2,summary,label{font-weight:500}
+.field{display:flex;align-items:center;border:1px solid #929bb2;border-radius:7px;margin-top:4px;padding-right:8px;font:400 16px Pretendard}
+.field:focus-within{border-color:#fa7700;box-shadow:0 0 0 1px #fa7700}
+input{min-width:0;border:none;outline:none;height:40px;margin:0;padding-right:4px;color:inherit}
+strong,b{font-family:Paperlogy,sans-serif;font-weight:700;min-width:0}
+article h2{gap:6px;white-space:nowrap}
+strong{text-align:right;white-space:normal;word-break:break-all}
+b,output{word-break:break-all}
+output{color:#ffcc80}
+article p{gap:8px}
+article .grid{column-gap:0}
+article span{padding:0 5px}
+details{padding-block:3px}
+details[open]{padding-bottom:12px}
+details[open] summary span{transform:rotate(180deg)}
+details p{display:block;margin-top:6px}
+section{margin-top:16px}
+.related,.footer-links{display:flex;flex-wrap:wrap;gap:6px 16px}
+.related a,.footer-links a{display:inline-flex;align-items:center;min-height:44px}
+footer{text-align:center;color:#49536b;padding:10px;font-size:14px}
+.footer-links{justify-content:center}
+@media(min-width:800px){
+ body{font-size:16px}
+ main{max-width:1020px;padding:0 24px 24px}
+ header{margin:0 -24px;padding:10px 24px}
+ h1{font-size:32px;margin:32px 0 24px}
+ .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-bottom:30px}
+ form,article{margin:0;padding:24px}
+ form{display:flex;flex-direction:column;justify-content:space-between}
+ form .grid{gap:24px 18px;margin:auto 0}
+ label,article .grid,p,button{font-size:15px}
+ input{height:48px}
+ .field{margin-top:8px}
+ strong{font-size:40px}
+ article .grid{padding:16px 0;margin-top:16px}
+ article h2{padding-bottom:16px;margin-bottom:12px}
+ section,details{padding:12px 24px}
+}
+
+/* 구씨툴 공통 로고와 하단 제목 서체 */
+header a:first-child{font:800 1.25rem Paperlogy,sans-serif;word-spacing:-.5em}
+header i{font-size:1rem;word-spacing:normal}
+summary,.content h2,.related a{font-family:Paperlogy,sans-serif;font-weight:700}
+.content h2{letter-spacing:-.02em;margin-bottom:9px}

@@ -1,0 +1,55 @@
+@font-face{font-family:"Paperlogy";src:url("fonts/Paperlogy-7Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Paperlogy";src:url("fonts/Paperlogy-8ExtraBold.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:"Pretendard";src:url("fonts/Pretendard-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#fff9f3;color:#0d1630;font:400 16px Pretendard,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:1120px;margin:auto}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid #b14a00;outline-offset:4px}
+header,.footer-inner,.logo,nav.main,.hint{display:flex;align-items:center}
+header,.footer-inner{justify-content:space-between}
+header{height:84px}
+.logo{font:800 22px Paperlogy,sans-serif;gap:10px}
+.logo i{display:grid;place-items:center;width:34px;height:34px;background:#fa7700;border-radius:9px;font:800 19px Paperlogy,sans-serif}
+nav.main{gap:30px;font-size:15px}
+.hero{text-align:center;margin:38px 0 36px}
+h1{font:800 44px/1.26 Paperlogy,sans-serif;letter-spacing:-.035em;margin:0}
+p{margin:0;line-height:1.55}
+em{font-style:normal;color:#df5e00}
+.lead{margin-top:15px;color:#535d71}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:20px 20px 26px;border-radius:26px;background:#eae3db;box-shadow:inset 0 2px 3px #cfc6bc,0 4px 0 #d4cbc2}
+.key{position:relative;display:flex;flex-direction:column;background:white;border:1px solid #ded6ce;box-shadow:0 6px 0 #c5bbb0,0 8px 4px #54453421;border-radius:14px;padding:22px;gap:23px}
+strong{font:700 20px Paperlogy,sans-serif;letter-spacing:-.02em}
+.key p{font-size:15px;color:#526079;margin-top:6px}
+kbd,.hint b{border:1px solid #d3d7df;border-bottom-width:3px;border-radius:6px;background:white;color:#566077;font:400 14px Pretendard,sans-serif;padding:4px 8px}
+kbd{position:absolute;right:18px;top:18px}
+.enter{background:#0e1734;color:white;border-color:#0e1734;box-shadow:0 6px 0 #060d21}
+.enter p{color:#e1e5f2}
+.enter kbd{background:#fa7700;color:#101731;border-color:#de6300}
+.reason{position:absolute;left:60px;top:29px;font:700 12px Paperlogy,sans-serif;color:#ffcc80}
+.key:hover{border-color:#fa7700}
+.key:active,.key.press{transform:translateY(4px);box-shadow:0 1px 0 #c5bbb0}
+.hint{justify-content:center;gap:6px;font-size:14px;color:#525e73;margin-top:26px}
+.note{font-size:14px;color:#525e73;margin:22px auto 0;text-align:center}
+summary{cursor:pointer}
+.note h2{font:700 16px Paperlogy,sans-serif}
+.footer-inner{font-size:14px;color:#62697b;border-top:1px solid #e2dbd4;padding:20px 0;margin-top:24px}
+@media(max-width:1160px){body{padding:0 18px}}
+@media(max-width:850px){
+ body{padding:0 14px}
+ header{height:60px}
+ .logo{font-size:19px}
+ .logo i{width:28px;height:28px;font-size:16px}
+ nav.main{font-size:13px;gap:16px}
+ .hero{margin:24px 0}
+ h1{font-size:24px}
+ .lead{font-size:13px;margin-top:9px}
+ .board{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;padding:11px 11px 16px;border-radius:16px}
+ .key{padding:13px 10px;gap:13px;border-radius:10px;box-shadow:0 4px 0 #c5bbb0}
+ kbd,.hint{display:none}
+ strong{font-size:15px}
+ .key p{font-size:12px;margin-top:4px}
+ .key svg{width:22px;height:22px}
+ .reason{left:42px;top:18px;font-size:11px}
+ .footer-inner{font-size:12px}
+}
