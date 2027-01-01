@@ -145,11 +145,11 @@ has(read('tools/discount-rate-calculator.html'),/원 단위에서 반올림해�
 // 5. 카드, 이름과 숫자 바로가기, 최근 도구
 {
 const home=read('index.html');
-const paths=['character-count','date-calculator','qr-code','special-characters','discount-rate-calculator','photo-size-reducer','insta-font','unit-converter'];
-const names=['charcount','date','qr','special','discount','photo','instafont','unit'];
+const paths=['character-count','date-calculator','qr-code','special-characters','discount-rate-calculator','photo-size-reducer','insta-font','unit-converter','ott-receipt'];
+const names=['charcount','date','qr','special','discount','photo','instafont','unit','ott'];
 const cards=[...home.matchAll(/href="tools\/([a-z-]+)\.html" data-k="(\d+)"/g)];
 eq(cards.map(m=>[m[1],m[2]]),paths.map((p,i)=>[p,String(i+1)]));
-has(home,/8가지/);has(home,/1~8/);
+has(home,/9가지/);has(home,/1~9/);
 eq(fs.existsSync('tools/keyword-search-volume.html'),true);
 let saved='',redirect='',active='';
 const location={replace(url){redirect=url;}};
@@ -163,7 +163,7 @@ paths.forEach((p,i)=>{
 eq(go(names[i]),'tools/'+p+'.html');eq(go(i+1),String(i+1));
 location.pathname='/tools/'+p+'.html';ctx.rememberTool();eq(saved,String(i+1));
 });
-eq(go('__proto__'),'8');eq(go('9'),'8');eq(go('constructor'),'8');
+eq(go('__proto__'),'9');eq(go('9'),'9');eq(go('constructor'),'9');
 }
 
 // 6. 파일 읽기와 인코딩 완료 순서를 뒤집는다.
@@ -241,7 +241,7 @@ eq(font('Az1','굵게'),'𝐀𝐳𝟏');
 
 // 9. 처리 목록과 기존 시행일
 const privacy=read('privacy.html');
-has(privacy,/인스타 폰트 글씨체 변환, 단위 변환 도구는 사용자의 브라우저 안에서 처리됩니다/);
+has(privacy,/인스타 폰트 글씨체 변환, 단위 변환, OTT 본전 영수증\(시청기록 CSV 포함\) 도구는 사용자의 브라우저 안에서 처리됩니다/);
 has(privacy,/시행일: 2026년 12월 15일/);
 
 // 기존 글자수 세기
