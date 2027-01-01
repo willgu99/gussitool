@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OTT 본전 영수증 | 구씨툴</title>
+<meta name="description" content="넷플릭스 구독료를 1편당·시간당 얼마에 봤는지 계산해 영수증 모양과 본전 등급으로 보여 줍니다.">
+<meta property="og:title" content="OTT 본전 영수증 | 구씨툴">
+<meta property="og:description" content="넷플릭스 구독료를 1편당·시간당 얼마에 봤는지 계산해 영수증 모양과 본전 등급으로 보여 줍니다.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23F26B1D%22/><text x=%2250%22 y=%2268%22 font-size=%2254%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22 font-weight=%22bold%22>구</text></svg>">
+<meta name="google-site-verification" content="6ila07CF6lpnR4aljVG10TMiHwhWdOVOZF2zFmzH1-U">
+<meta name="naver-site-verification" content="b12f96ac9c42ab050c0251bfea5bc153c85e1363">
+<link rel="canonical" href="https://willgu99.github.io/gussitool/tools/ott-receipt.html">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/ott.css">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="f10257cd-0056-456d-be62-d7ca4cc247dd"></script>
+</head>
+<body class="ott-page">
+<div class="wrap"><header class="site">
+<a class="logo" href="../index.html"><i>구</i>구씨툴</a>
+<nav class="main"><a href="../about.html">소개</a><a href="../privacy.html">개인정보처리방침</a></nav>
+</header></div>
+<main><div class="wrap page">
+<div class="page-head"><span class="eyebrow">무료 · 회원가입 없음</span><h1>OTT 본전 영수증</h1><p>넷플릭스 구독료를 1편당·시간당 얼마에 봤는지 계산해 영수증 모양과 본전 등급으로 보여 줍니다.</p></div>
+<section class="panel"><div class="mode-row" role="group" aria-label="계산 방식">
+<button type="button" class="mode-btn active" data-ott-mode="quick">빠른 계산</button>
+<button type="button" class="mode-btn" data-ott-mode="csv">내 CSV로 정확히</button>
+</div>
+<div class="ott-inputs">
+<div id="ott-quick">
+<div class="row"><div><label for="ott-plan">요금제</label><select id="ott-plan">
+<option value="7000">광고형 월 7,000원</option>
+<option value="13500">스탠다드 월 13,500원</option>
+<option value="17000" selected>프리미엄 월 17,000원</option>
+<option value="custom">직접 입력</option>
+</select></div>
+<div id="ott-custom-wrap" hidden><label for="ott-custom-price">월 구독료(원)</label><input id="ott-custom-price" type="number" min="0" value="17000"></div></div>
+<div class="row"><div><label for="ott-per-month">한 달에 본 편수</label><input id="ott-per-month" type="number" min="0" value="15"></div>
+<div><label for="ott-months">결제 개월</label><input id="ott-months" type="number" min="1" value="12"></div></div>
+</div>
+<div id="ott-csv" hidden>
+<label for="ott-file">시청기록 CSV 파일</label><input id="ott-file" type="file">
+<p class="small">넷플릭스 계정에서 받은 시청기록(ViewingActivity.csv) 파일을 골라 주세요. 파일은 이 기기의 브라우저 안에서만 읽고 계산해요. 서버로 보내거나 저장하지 않아요.</p>
+<p id="ott-csv-info" class="small"></p>
+<div class="row"><div><label for="ott-csv-plan">요금제</label><select id="ott-csv-plan">
+<option value="7000">광고형 월 7,000원</option>
+<option value="13500">스탠다드 월 13,500원</option>
+<option value="17000" selected>프리미엄 월 17,000원</option>
+<option value="custom">직접 입력</option>
+</select></div>
+<div id="ott-csv-custom-wrap" hidden><label for="ott-csv-custom-price">월 구독료(원)</label><input id="ott-csv-custom-price" type="number" min="0" value="17000"></div></div>
+<div class="row"><div><label for="ott-csv-months">결제 개월</label><input id="ott-csv-months" type="number" min="1" value="12"></div></div>
+</div>
+<div class="row"><div><label for="ott-avg-min">1편 평균 시청 시간(분)</label><input id="ott-avg-min" type="number" min="1" value="45"></div></div>
+<p class="small">시청 시간은 실제 재생 시간이 아니라 1편 평균 45분으로 잡은 추정치예요. 평소 보는 길이에 맞게 바꿀 수 있어요.</p>
+</div>
+<div class="receipt-wrap">
+<div class="receipt" id="ott-receipt" aria-live="polite">
+<div class="receipt-head">
+<div class="receipt-title">OTT 본전 영수증</div>
+<div class="receipt-sub" id="r-plan">-</div>
+</div>
+<div class="receipt-row"><span>결제 기간</span><b id="r-months">-</b></div>
+<div class="receipt-row"><span>시청 편수</span><b id="r-episodes">-</b></div>
+<div class="receipt-row"><span>시청 시간 (추정)</span><b id="r-hours">-</b></div>
+<div class="receipt-total"><span>총 결제액</span><b id="r-total">-</b></div>
+<div class="receipt-per">
+<div><small>1편당</small><b id="r-per-episode">-</b></div>
+<div><small>시간당</small><b id="r-per-hour">-</b></div>
+</div>
+<div class="receipt-grade-box">
+<div class="receipt-grade-label">본전 등급</div>
+<div class="receipt-grade" id="r-grade">-</div>
+<div class="receipt-grade-note" id="r-grade-note"></div>
+</div>
+<div class="receipt-stamp" id="r-stamp" aria-hidden="true"><span id="r-stamp-grade">-</span><small id="r-stamp-word"></small></div>
+<div class="receipt-foot">시청 시간은 1편 평균 <span id="r-avg">45</span>분 기준 추정치예요</div>
+<div class="receipt-foot">넷플릭스와 무관한 비공식 서비스예요</div>
+</div>
+</div>
+<div class="actions">
+<button type="button" class="btn ott-save-btn" id="ott-save">영수증 이미지 저장</button>
+<a class="btn ott-toss-btn" href="https://minion.toss.im/l9NWAvEp" target="_blank" rel="noopener">토스에서 바로 열기</a>
+</div>
+<p class="small ott-toss-note">토스 미니앱 「OTT 본전 영수증」도 있어요. 토스 앱이 있어야 쓸 수 있어요.</p></section>
+<section class="content"><h2>OTT 본전 영수증은 어떻게 계산하나요?</h2><p>총 구독료(월 요금 × 결제 개월)를 시청 편수로 나눠 1편당 금액을, 시청 시간으로 나눠 시간당 금액을 계산합니다. 시간당 금액이 낮을수록 본전 등급이 높게 나옵니다.</p>
+<h2>빠른 계산과 CSV 계산의 차이</h2><p>빠른 계산은 요금제, 한 달에 본 편수, 결제 개월만 고르면 바로 결과가 나옵니다. CSV 계산은 넷플릭스 시청기록 파일에 적힌 실제 시청 편수와 기간을 세어 계산하므로 더 정확합니다.</p>
+<h2>시청기록 CSV는 어디서 받나요?</h2><p>넷플릭스 계정 페이지의 시청 기록에서 시청기록 파일을 받을 수 있습니다. 받은 ViewingActivity.csv 파일을 위에서 골라 주세요.</p>
+<div class="faq"><h3>CSV 파일이 서버로 올라가나요?</h3><p>아니요. 파일은 사용자의 브라우저 안에서만 읽고 계산합니다. 구씨툴 서버로 전송하거나 저장하지 않습니다.</p></div>
+<div class="faq"><h3>시청 시간이 실제와 다를 수 있나요?</h3><p>네. 시청기록 파일에는 재생 시간이 없어서 1편 평균 45분으로 잡은 추정치로 계산합니다. 평균 시간은 직접 바꿀 수 있습니다.</p></div>
+<div class="faq"><h3>넷플릭스 공식 서비스인가요?</h3><p>아니요. 이 도구는 넷플릭스와 무관한 비공식 서비스입니다.</p></div></section>
+<section class="content"><h2>다른 도구도 써보세요</h2><div class="related"><a href="character-count.html">글자수 세기</a><a href="date-calculator.html">날짜·디데이·만 나이 계산기</a><a href="qr-code.html">QR코드 만들기</a></div></section>
+</div></main>
+<footer><div class="wrap footer-inner">
+<div>구씨툴 · 회원가입 없이 쓰는 무료 생활 도구</div>
+<div class="footer-links"><a href="../about.html">소개</a><a href="../privacy.html">개인정보처리방침</a><a href="https://gussi-note.blogspot.com/" target="_blank" rel="noopener">구씨 실용노트</a></div>
+</div></footer>
+
+<script src="../assets/app.js"></script>
+</body>
+</html>
